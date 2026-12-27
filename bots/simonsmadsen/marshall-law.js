@@ -272,10 +272,10 @@ export default {
   value(l) {
     const me = this.me,
       have = me.weapons.find((w) => w.id === l.what);
-    // førstehjælp: jo mere vi mangler den, jo længere går vi efter den. Kun et godt våben til tomme hænder er vigtigere
+    // førstehjælp: jo mere vi mangler den, jo længere går vi efter den. Et godt våben til tomme hænder vejer stadig tungest
     if (l.what === 'medkit') {
       if (me.medkits >= RULES.medkit.max) return 0;
-      if (this.needsKit()) return me.hp < 50 ? 26 : 18;
+      if (this.needsKit()) return me.hp < 50 ? 20 : 16;
       return me.medkits ? 8 : 12;
     }
     if (l.what === 'ammo') {
