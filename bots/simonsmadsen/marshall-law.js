@@ -272,7 +272,12 @@ export default {
   value(l) {
     const me = this.me,
       have = me.weapons.find((w) => w.id === l.what);
-    if (l.what === 'medkit') return me.medkits < RULES.medkit.max ? (me.hp < 70 && !me.medkits ? 11 : 6) : 0;
+    // førstehjælp: jo mere vi mangler den, jo længere går vi efter den. Kun et godt våben til tomme hænder er vigtigere
+    if (l.what === 'medkit') {
+      if (me.medkits >= RULES.medkit.max) return 0;
+      if (this.needsKit()) return me.hp < 50 ? 26 : 18;
+      return me.medkits ? 8 : 12;
+    }
     if (l.what === 'ammo') {
       let v = 0;
       for (const w of me.weapons.slice(1)) if (w.reserve < WEAPONS[w.id].reserve * 0.7) v = Math.max(v, w.reserve < WEAPONS[w.id].mag ? 5 : 2);
@@ -283,6 +288,10 @@ export default {
     if (this.empty.some((e) => e.what === l.what && distance(e, l) < 2.5)) return 0;
     const better = me.weapons.length <= RULES.slots ? WORTH[l.what] : Math.max(0, WORTH[l.what] - this.worth(this.worst()));
     return !this.armed && WORTH[l.what] >= GOOD ? better * 3 : better;
+  },
+  // såret og uden førstehjælp i lommen
+  needsKit() {
+    return !this.me.medkits && this.me.hp <= TUNE.healAt;
   },
   bestLoot(rush, only) {
     const zone = this.world.zone,
@@ -308,7 +317,7 @@ export default {
     // magneten henter ting hurtigere end benene
     if (me.ready.magnet && !o.use) {
       let v = 0;
-      for (const l of this.world.loot) if (l.distance > 2 && l.distance < 11.5 && (WORTH[l.what] || !foe)) v = Math.max(v, this.value(l));
+      for (const l of this.world.loot) if (l.distance > 2 && l.distance < 11.5 && (WORTH[l.what] || !foe || (l.what === 'medkit' && this.needsKit()))) v = Math.max(v, this.value(l));
       if (v >= 5) o.use = 'magnet';
     }
     if (o.heal || o.take || this.swapping) return;
@@ -626,6 +635,14 @@ export default {
     // bud 1: uden et godt våben er våbnet vigtigere end kampen
     if (!this.armed) {
       const l = this.bestLoot(false, (q, d) => WORTH[q.what] > 1 && d < TUNE.detour && d < distance(q, f) + 6);
+      if (l) {
+        const g = goTo(l);
+        return flat(g.x * 1.6 + s.x * 0.3 + pull.x, g.z * 1.6 + s.z * 0.3 + pull.z);
+      }
+    }
+    // såret uden førstehjælp: hent den, hvis vi kan nå den før fjenden
+    if (this.needsKit()) {
+      const l = this.bestLoot(false, (q, d) => q.what === 'medkit' && d < TUNE.detour && d < distance(q, f));
       if (l) {
         const g = goTo(l);
         return flat(g.x * 1.6 + s.x * 0.3 + pull.x, g.z * 1.6 + s.z * 0.3 + pull.z);
