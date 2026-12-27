@@ -19,7 +19,7 @@ Den, der er vært, kører de to kommandoer. Terminalen viser den adresse, de and
 1. Én laver en server, og de andre går ind på den.
 2. Vælg din bot fra mappen `bots`, eller træk din `.js`-fil ind i vinduet.
 3. Værten vælger bane og hvor mange runder en bot skal vinde (1 til 10), og trykker på **J** eller **Start kampen**.
-4. Alle lander et tilfældigt sted på banen, og våbnene ligger nye steder i hver runde. Kameraet følger din egen bot fra start.
+4. Alle lander i udkanten af banen med lige langt imellem sig. Pladserne bliver fordelt tilfældigt i hver runde, og våbnene ligger nye steder. Kameraet følger din egen bot fra start.
 5. Stormen lukker sig sammen. Den sidste, der står, vinder runden. Næste runde starter af sig selv, til en bot har vundet nok runder. Du får 1 point for hver bot, du overlever, og 2 for hvert drab.
 
 **Baner:** Arena er rund og 84 meter bred. Fight cage er ottekantet, 96 meter bred og lukket med hegn og låg.

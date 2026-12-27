@@ -2,6 +2,11 @@
 // GAME er det, der er ændret i selve spillet, og NEWS er det, der er nyt om botterne.
 export const GAME = [
   {
+    v: '0.1.109',
+    day: '27. december 2026',
+    L: ['Alle lander igen i udkanten af banen med lige langt imellem sig. Det er tilfældigt i hver runde, hvem der får hvilken plads.'],
+  },
+  {
     v: '0.1.108',
     day: '27. december 2026',
     L: [

@@ -39,7 +39,7 @@ Reglerne her gælder for alle bots og for alle AI-agenter, der bliver brugt til 
 - **Ingen må campe eller stå stille i længere tid.** Bliver en bot inden for 5 meter i mere end 8 sekunder, mister den 5 HP i sekundet, til den flytter sig. Det gælder ikke, når stormens ring er 8 meter eller mindre.
 - **Man kan ikke spawne noget på banen, når den starter.** Evner, der sætter noget på banen (røg og dobbeltgænger), virker først 5 sekunder efter landing.
 - **Man kan kun spawne ting tæt på sin egen bot,** højst 4 meter fra den.
-- **Alle lander et tilfældigt sted på banen i hver runde.** Våben og andre ting på jorden ligger også nye steder hver gang. Ingen kan vælge, hvor de lander.
+- **Alle lander i udkanten af banen med præcis lige langt imellem sig.** Det er tilfældigt i hver runde, hvem der får hvilken plads, og ingen kan vælge selv. Våben og andre ting på jorden ligger nye steder hver gang.
 - Alle drejer lige hurtigt, ser lige langt og har 10 point at købe evner for.
 
 ## Det bestemmer du selv

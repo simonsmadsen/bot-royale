@@ -2,7 +2,7 @@
 import { RULES, WEAPONS, MOVES, ABILITIES, ZONE, LOOT } from '../rules.js';
 import { random } from './random.js';
 import { makeMap } from './map.js';
-import { World, hitRound, scattered } from './world.js';
+import { World, hitRound, scattered, spawnsOf } from './world.js';
 import { readOrder } from './order.js';
 import { selfView, worldView, mapView, gap } from './view.js';
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z),
@@ -76,8 +76,9 @@ export class Game {
         path: (x, z) => this.route(b, x, z),
         see: (x, z) => this.world.sees(b.x, b.z, x, z),
       };
-    const land = scattered(this.world, this.rnd, this.bots.length, RULES.apart.bots);
-    for (const [i, b] of this.bots.entries()) Object.assign(b, land[i]);
+    // pladserne er de samme i hver runde, men det er tilfældigt, hvem der får hvilken
+    const free = spawnsOf(this.world, this.bots.length);
+    for (const b of this.bots) Object.assign(b, free.splice(Math.floor(this.rnd() * free.length), 1)[0]);
     for (const b of this.bots) b.brain.start(selfView(this, b), mv);
   }
   say(k, o) {
@@ -85,7 +86,7 @@ export class Game {
   }
   scatter() {
     const bag = Object.entries(LOOT).flatMap(([k, c]) => Array(c).fill(k));
-    for (const s of scattered(this.world, this.rnd, this.map.loot, RULES.apart.loot)) this.put(this.rnd.pick(bag), s.x, s.z);
+    for (const s of scattered(this.world, this.rnd, this.map.loot, RULES.apart)) this.put(this.rnd.pick(bag), s.x, s.z);
   }
   put(what, x, z, ammo, reserve) {
     const w = WEAPONS[what];

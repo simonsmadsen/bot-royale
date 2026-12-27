@@ -28,8 +28,8 @@ export const RULES = freeze({
   camp: { r: 5, warn: 5, time: 8, damage: 5, ring: 8 },
   // Evner, der sætter noget på banen, virker først wait sekunder efter landing og kun inden for reach meter fra ens egen bot.
   spawn: { wait: 5, reach: 4 },
-  // Hver runde lander bots og ting tilfældige steder på banen med mindst så mange meter imellem sig, hvis der er plads.
-  apart: { bots: 12, loot: 4 },
+  // Ting på jorden ligger tilfældige steder i hver runde med mindst så mange meter imellem sig, hvis der er plads.
+  apart: 4,
 });
 
 // Alt her er faste tal. Der er ingen procenter og intet, der ganger skade, HP eller fart op eller ned.
